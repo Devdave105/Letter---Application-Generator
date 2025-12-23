@@ -229,3 +229,182 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// Custom AI Letter + Subscription Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const customBtn = document.getElementById('generate-custom-btn');
+    const customDesc = document.getElementById('custom-description');
+    const customPreview = document.getElementById('custom-preview');
+    const copyCustom = document.getElementById('copy-custom-btn');
+    const downloadCustom = document.getElementById('download-custom-btn');
+    const overlay = document.getElementById('subscription-overlay');
+
+    let customCount = parseInt(localStorage.getItem('customCount') || '0');
+
+    // Check for successful subscription redirect
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('custom') && urlParams.get('custom') === 'success') {
+        localStorage.setItem('customUnlocked', 'true');
+        alert('Subscription successful! You now have unlimited custom letter generations.');
+        history.replaceState(null, null, window.location.pathname);
+    }
+
+    const isUnlocked = localStorage.getItem('customUnlocked') === 'true';
+
+    customBtn.addEventListener('click', () => {
+        const description = customDesc.value.trim();
+
+        if (!description) {
+            alert('Please describe the letter you want.');
+            return;
+        }
+
+        // Trial logic
+        if (!isUnlocked) {
+            customCount++;
+            localStorage.setItem('customCount', customCount);
+
+            if (customCount >= 2) {
+                overlay.classList.add('active');
+                return;
+            }
+        }
+
+        // Simple mock AI generation (replace with real API call later if you want)
+        const generated = `Dear Sir/Madam,
+
+Subject: ${description.split(' ').slice(0, 5).join(' ')}...
+
+${description}
+
+Yours faithfully,
+[Your Name]`;
+
+        customPreview.innerText = generated;
+        document.getElementById('custom-result-container').style.display = 'block';
+    });
+
+    copyCustom.addEventListener('click', () => {
+        navigator.clipboard.writeText(customPreview.innerText);
+        alert('Custom letter copied!');
+    });
+
+    downloadCustom.addEventListener('click', () => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFont('times', 'normal');
+        doc.setFontSize(12);
+        const text = customPreview.innerText;
+        const lines = doc.splitTextToSize(text, 180);
+        doc.text(lines, 15, 20);
+        doc.save('custom-letter.pdf');
+    });
+});
+
+
+// Custom AI + Subscription (Fixed & Working)
+document.addEventListener('DOMContentLoaded', () => {
+    const generateBtn = document.getElementById('generate-ai');
+    const descInput = document.getElementById('custom-desc');
+    const preview = document.getElementById('ai-preview');
+    const result = document.getElementById('ai-result');
+    const copyBtn = document.getElementById('copy-ai');
+    const downloadBtn = document.getElementById('download-ai');
+    const modal = document.getElementById('subscribe-modal');
+    const closeBtn = document.querySelector('.close-modal');
+    const trialEl = document.getElementById('trial-count');
+
+    // Load state
+    let trialUsed = localStorage.getItem('aiTrialUsed') === 'true';
+    let isSubscribed = localStorage.getItem('aiSubscribed') === 'true';
+
+    trialEl.textContent = isSubscribed ? 'Unlimited' : (trialUsed ? '0' : '1');
+
+    // Payment success check
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('ai') && urlParams.get('ai') === 'success') {
+        localStorage.setItem('aiSubscribed', 'true');
+        isSubscribed = true;
+        trialEl.textContent = 'Unlimited';
+        alert('Payment successful! Unlimited AI generations unlocked.');
+        history.replaceState(null, null, window.location.pathname);
+    }
+
+    generateBtn.addEventListener('click', () => {
+        const desc = descInput.value.trim();
+        if (!desc) return alert('Describe the letter you need.');
+
+        if (isSubscribed) {
+            generateLetter(desc);
+        } else if (!trialUsed) {
+            localStorage.setItem('aiTrialUsed', 'true');
+            trialUsed = true;
+            trialEl.textContent = '0';
+            generateLetter(desc);
+        } else {
+            modal.classList.remove('hidden');
+            modal.classList.add('active');
+        }
+    });
+
+    function generateLetter(desc) {
+        const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        const letter = `${today}
+
+[Your Full Name]
+[Your Address]
+[City, State]
+
+[Recipient Name/Title]
+[Recipient Address]
+[City, State]
+
+Dear Sir/Madam,
+
+**SUBJECT:** ${desc.split(' ').slice(0, 8).join(' ') || 'Formal Request'}
+
+${desc}
+
+I kindly request your positive consideration and prompt attention to this matter. Please contact me if you need any further information.
+
+Yours faithfully,
+
+[Your Full Name]
+[Your Phone Number]
+[Your Email Address]`;
+
+        preview.textContent = letter;
+        result.classList.remove('hidden');
+        descInput.value = '';
+    }
+
+    copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(preview.textContent);
+        alert('Copied!');
+    });
+
+    downloadBtn.addEventListener('click', () => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFont('times');
+        doc.setFontSize(12);
+        const text = preview.textContent;
+        const split = doc.splitTextToSize(text, 180);
+        doc.text(split, 15, 20);
+        doc.save('ai-letter.pdf');
+    });
+
+    // Modal close
+    closeBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('active');
+        }
+    });
+});

@@ -805,3 +805,96 @@ h2 {
         gap: 1.5rem;
     }
 }
+
+.custom-ai-section {
+    background: #f8f9fa;
+    padding: 100px 0;
+}
+
+.trial-info {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #0B3C5D;
+    margin-bottom: 2rem;
+}
+
+.custom-form {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+}
+
+.custom-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    resize: vertical;
+}
+
+.ai-result {
+    max-width: 800px;
+    margin: 3rem auto 0;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 520px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2.5rem;
+    color: #999;
+    cursor: pointer;
+}
+
+.payment-options {
+    margin: 2rem 0;
+}
+
+.payment-method {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-card {
+    display: block;
+    background: #0B3C5D;
+    color: white;
+    text-align: center;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.btn-card:hover {
+    background: #082f49;
+}
