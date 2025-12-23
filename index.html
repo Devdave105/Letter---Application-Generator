@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Letter & Application Generator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">Official Letter Generator</div>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span class="material-icons">menu</span>
+            </button>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#templates">Templates</a></li>
+                    <li><a href="#generate">Generate</a></li>
+                    <li><a href="#guide">Guide</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Professional Letters & Applications</h1>
+                <p>Create formal Nigerian letters quickly with ready templates.</p>
+                <a href="#generate" class="btn btn-primary">Start Now</a>
+            </div>
+        </section>
+
+        <section id="templates" class="section">
+            <div class="container">
+                <h2>Available Templates</h2>
+                <div class="template-grid">
+                    <div class="template-card">NYSC Redeployment Letter</div>
+                    <div class="template-card">NYSC PPA Request</div>
+                    <div class="template-card">Job Application</div>
+                    <div class="template-card">Leave Application</div>
+                    <div class="template-card">Office Memo</div>
+                    <div class="template-card">Complaint Letter</div>
+                    <div class="template-card">School Admission Request</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="generate" class="section">
+            <div class="container">
+                <h2>Generate Your Letter</h2>
+                <form id="letter-form" class="letter-form">
+                    <div class="form-group">
+                        <label for="template">Select Template</label>
+                        <select id="template" required>
+                            <option value="">Choose one...</option>
+                            <option value="nysc-redeployment">NYSC Redeployment Letter</option>
+                            <option value="nysc-ppa">NYSC PPA Request Letter</option>
+                            <option value="job-application">Job Application Letter</option>
+                            <option value="leave-application">Leave Application</option>
+                            <option value="office-memo">Office Memo</option>
+                            <option value="complaint">Complaint Letter</option>
+                            <option value="school">School Admission Letter</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sender">Your Full Name</label>
+                            <input type="text" id="sender" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="recipient">Recipient</label>
+                            <input type="text" id="recipient" required placeholder="The Director / Sir">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required placeholder="Request for...">
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Content / Body</label>
+                        <textarea id="notes" rows="5" placeholder="Write your main content here..."></textarea>
+                    </div>
+
+                    <button type="button" id="generate-btn" class="btn btn-primary">Generate Letter</button>
+                </form>
+
+                <div class="preview-section" id="preview-container">
+                    <h3>Letter Preview (Editable)</h3>
+                    <div id="letter-preview" class="letter-preview" contenteditable="true"></div>
+                    <div class="actions">
+                        <button id="copy-btn" class="btn btn-secondary">Copy Text</button>
+                        <button id="download-btn" class="btn btn-secondary">Download PDF</button>
+                        <a href="https://paystack.com" target="_blank" class="btn btn-primary">Premium (No Watermark)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="guide" class="section">
+            <div class="container">
+                <h2>How to Use</h2>
+                <ol class="guide-list">
+                    <li>Choose a template</li>
+                    <li>Fill in your details</li>
+                    <li>Generate and edit the preview if needed</li>
+                    <li>Copy or download as PDF</li>
+                </ol>
+            </div>
+        </section>
+<!-- Premium Payment Section (add this after your existing #guide section in <main>) -->
+<section id="premium" class="premium-section">
+    <div class="container">
+        <div class="premium-card">
+            <div class="premium-header">
+                <h2>Unlock Premium Version</h2>
+                <div class="price-tag">₦2,000 <span class="price-small">one-time payment</span></div>
+                <p class="premium-subtitle">Remove watermark + extra features</p>
+            </div>
+
+            <div class="premium-benefits">
+                <h3>What You Get:</h3>
+                <ul class="benefit-list">
+                    <li>Watermark-free PDF downloads</li>
+                    <li>Additional premium templates (Promotion, Resignation, Recommendation letters)</li>
+                    <li>Save & load drafts (browser storage)</li>
+                    <li>Custom letterhead upload (logo/signature)</li>
+                    <li>Priority email support</li>
+                </ul>
+            </div>
+
+            <div class="premium-cta">
+                <a href="https://paystack.com/pay/YOUR_ACTUAL_PAYMENT_LINK_HERE" 
+                   target="_blank" 
+                   class="btn btn-pay">
+                    Pay ₦2,000 & Unlock Now
+                </a>
+                <p class="secure-info">
+                    <span class="material-icons secure-icon">lock</span>
+                    Secure payment via Paystack • Instant access
+                </p>
+            </div>
+
+            <div class="premium-footer">
+                <p>Already paid? <a href="?premium=success" class="restore-link">Click here to restore premium</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="why-important" class="section why-section">
+    <div class="container">
+        <h2>Why This App Is Important</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <h3>Time-Saving for Busy Lives</h3>
+                <p>Job hunting, NYSC processes, school applications, and official requests take hours of drafting. This app lets you create polished letters in minutes — so you can focus on what matters.</p>
+            </div>
+            <div class="why-item">
+                <h3>Professional Quality, Zero Cost</h3>
+                <p>Many Nigerians pay agents or typists ₦1,000–₦5,000 just for a good letter. Here, you get formal, well-structured letters for free (with optional premium upgrade).</p>
+            </div>
+            <div class="why-item">
+                <h3>Reduces Stress & Mistakes</h3>
+                <p>Wrong format, poor grammar, or missing details can delay opportunities. Our templates are based on real Nigerian standards — reducing rejection chances.</p>
+            </div>
+            <div class="why-item">
+                <h3>Empowering the Next Generation</h3>
+                <p>From NYSC corps members requesting redeployment to fresh graduates applying for jobs — this tool levels the playing field for everyone, especially those without access to paid services.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="why-item">
+    <span class="material-icons why-icon">schedule</span>
+    <h3>Time-Saving for Busy Lives</h3>
+    ...
+</div>
+
+<!-- Contact Section -->
+<section id="contact" class="section contact-section">
+    <div class="container">
+        <h2>Get in Touch</h2>
+        <p class="contact-subtitle">Have questions, feedback, or need help with your letter? Reach out — we're here to assist.</p>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <span class="material-icons contact-icon">email</span>
+                <h3>Email</h3>
+                <p><a href="mailto:davidakpan.dev@gmail.com">davidakpan.dev@gmail.com</a></p>
+                <p>Response time: within 24–48 hours</p>
+            </div>
+
+            <div class="contact-card">
+                <span class="material-icons contact-icon">phone</span>
+                <h3>Phone / WhatsApp</h3>
+                <p><a href="https://wa.me/2349031538922">+234 903 153 8922</a></p>
+                <p>Available Mon–Fri, 9 AM – 6 PM WAT</p>
+            </div>
+
+            <div class="contact-card">
+                <span class="material-icons contact-icon">message</span>
+                <h3>Feedback & Suggestions</h3>
+                <p>Love the app? Found a bug? Want a new template?</p>
+                <a href="mailto:davidakpan.dev@gmail.com?subject=Feedback%20for%20Official%20Letter%20Generator" class="btn btn-contact">Send Feedback</a>
+            </div>
+        </div>
+
+        <div class="contact-note">
+            <p>Premium users get priority support. If you just unlocked premium, please include your payment reference.</p>
+        </div>
+    </div>
+</section>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-credits">
+                <p>Created by <strong>David Akpan</strong></p>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://twitter.com/yourusername" target="_blank" aria-label="Twitter">
+                    <span class="material-icons">twitter</span>
+                </a>
+                <a href="https://linkedin.com/in/davidakpan" target="_blank" aria-label="LinkedIn">
+                    <span class="material-icons">linkedin</span>
+                </a>
+                <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub">
+                    <span class="material-icons">github</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">© 2025 Official Letter & Application Generator. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<!-- Scroll Progress Bar -->
+<div id="progress-bar" class="progress-bar"></div>
+        
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
